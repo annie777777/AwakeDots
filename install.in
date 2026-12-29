@@ -1,0 +1,44 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+label=local.awakedots.StayAwake.guard
+bin=/Library/PrivilegedHelperTools/$label
+plist=/Library/LaunchDaemons/$label.plist
+echo "仅安装合盖助手，不更改当前休眠状态。请在系统授权窗口验证身份。"
+codesign --verify --strict AwakeDots.app
+tmp=$(mktemp -d /private/tmp/awake-input.XXXXXXXX)
+trap 'rm -f "$tmp/Guard" "$tmp/helper.plist"; rmdir "$tmp"' EXIT
+cp Guard helper.plist "$tmp/"
+/usr/bin/osascript - "$tmp/Guard" "$tmp/helper.plist" <<'APPLESCRIPT'
+on run argv
+set src to quoted form of (item 1 of argv)
+set cfg to quoted form of (item 2 of argv)
+do shell script "set -eu
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+label=local.awakedots.StayAwake.guard
+bin=/Library/PrivilegedHelperTools/$label
+plist=/Library/LaunchDaemons/$label.plist
+test ! -e /var/run/local.awakedots.StayAwake.active
+stage=$(mktemp -d /private/var/tmp/awakedots.XXXXXXXX)
+trap 'rm -f $stage/Guard $stage/config; rmdir $stage' EXIT
+cat " & src & " > $stage/Guard
+cat " & cfg & " > $stage/config
+cd $stage
+echo '@GUARD_SHA@  Guard' | shasum -a 256 -c -
+echo '@PLIST_SHA@  config' | shasum -a 256 -c -
+mkdir -p /Library/PrivilegedHelperTools
+
+install -o root -g wheel -m 755 Guard $bin
+install -o root -g wheel -m 644 config $plist
+if launchctl print system/$label >/dev/null 2>&1; then
+  launchctl kickstart -k system/$label
+else
+  launchctl bootstrap system $plist
+fi
+cd /" with administrator privileges
+end run
+APPLESCRIPT
+sleep 2
+test -S /var/run/local.awakedots.StayAwake.sock
+echo "安装成功。请退出旧版并打开本目录的AwakeDots.app。"
