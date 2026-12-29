@@ -14,29 +14,13 @@ A floating macOS toolbar to prevent idle sleep, keep a MacBook awake with the li
 
 **Lock your Mac before stepping away.** Closing the lid in this mode may leave your session unlocked. Click the lock or press Control + Command + Q and confirm the screen is locked before closing the lid.
 
-### Requirements and settings
+### Requirements
 
-- **Build** on macOS with Xcode Command Line Tools. The deployment target is macOS 12. The app interface is currently in Chinese.
-- **Idle sleep** uses `caffeinate -i`. No changes to Battery or display timeouts are required.
-- **Lock screen** uses a private macOS interface that may change.
-- **Closed-lid mode** requires a Mac laptop, support for `pmset -a disablesleep`, and an optional system helper. Installing or updating it requires administrator approval. If macOS blocks the helper, check **System Settings → General → Login Items & Extensions**. The app does not require an external display, charger, keyboard, or mouse. Device policies and macOS updates may affect support. [Background items on Mac](https://support.apple.com/guide/mac-help/mh15189/mac)
+- **Build** with Xcode Command Line Tools on macOS. The deployment target is macOS 12.
+- **Idle sleep prevention and screen locking** require no changes in System Settings.
+- **Closed-lid mode** requires a Mac laptop that supports `pmset -a disablesleep`. Install the helper with administrator approval and allow it to run in the background. Only if macOS blocks it, open **System Settings → General → Login Items & Extensions** and enable the helper under App Background Activity.
 
-> Closed-lid mode has no time limit or low-battery cutoff. Keep the Mac ventilated, connect power for long jobs, and turn this mode off before putting the laptop in a bag. Battery exhaustion, thermal protection, or a restart can still interrupt tasks.
-
-### MacBook settings checklist
-
-Open **Apple menu → System Settings**. AwakeDots can keep tasks running with the display off. You can leave the display timeout at its current value. The times below are optional examples.
-
-| Where to look | What to choose |
-| --- | --- |
-| Battery → Options → Prevent automatic sleeping on power adapter when the display is off | Leave unchanged for AwakeDots. Enable it only if you also want macOS to prevent idle sleep while plugged in after you quit the app. It does not enable closed-lid mode or apply on battery. |
-| Battery → Low Power Mode or Energy Mode | Keep your preferred setting. AwakeDots does not require High Power Mode. |
-| Displays | Leave brightness, resolution, and refresh rate as they are. On recent macOS versions the idle display timers are under **Lock Screen**. |
-| Lock Screen → Turn display off on battery when inactive | Try **2 minutes** to conserve battery. |
-| Lock Screen → Turn display off on power adapter when inactive | Try **5 minutes**. You do not need to select Never. |
-| Lock Screen → Require password after screen saver begins or display is turned off | Choose **Immediately** for privacy. Lock explicitly before walking away. |
-
-For closed-lid operation, install the helper and wait for the middle icon to turn green. Menu names and available options vary by model and macOS version. See Apple’s [Battery settings](https://support.apple.com/guide/mac-help/mchlfc3b7879/mac) and [Lock Screen settings](https://support.apple.com/guide/mac-help/mh11784/mac).
+> Closed-lid mode has no time limit or low-battery cutoff. Keep the Mac ventilated and turn this mode off before putting it in a bag.
 
 ### Install
 
@@ -106,31 +90,11 @@ AwakeDots collects no usage data and makes no network requests. Share the source
 
 ## 使用前提
 
-| 功能 | 需要什么 | 需要调整哪些系统设置 |
-| --- | --- | --- |
-| 普通防休眠 | 构建目标为 macOS 12 及以上，界面为中文。普通用户即可使用 | 无需更改电池、闲置休眠或显示器关闭时间。屏幕可以熄灭 |
-| 锁屏 | 当前系统提供可用的锁屏接口。无需合盖助手 | 建议设置熄屏后立即要求密码，详见下文 |
-| 合盖防休眠 | Mac 笔记本、单独安装的后台助手、系统允许修改休眠设置。安装或更新助手时需要管理员授权 | 保持助手可在后台运行。应用本身不要求连接电源、外接显示器或键鼠 |
+- **本机构建**需要 Xcode Command Line Tools，构建目标为 macOS 12 及以上。
+- **普通防休眠和锁屏**无需修改系统设置。
+- **合盖防休眠**需要支持 `pmset -a disablesleep` 的 Mac 笔记本。安装助手时需要管理员授权，助手必须能在后台运行。仅当系统禁止助手运行时，才需要打开 **系统设置 → 通用 → 登录项与扩展 → App 后台活动**，允许该助手运行。
 
-- **后台权限**：如果安装助手后系统提示后台项目被禁用，在「系统设置 → 通用 → 登录项与扩展」中检查对应的后台项目。不同版本菜单名称可能不同。无需为本工具关闭系统安全功能或授予完全磁盘访问权限。[Apple 登录项与扩展说明](https://support.apple.com/zh-cn/guide/mac-help/mh15189/mac)
-- **兼容性**：合盖模式依赖本机对 `pmset -a disablesleep` 的支持。锁屏使用私有接口，macOS 更新或设备管理策略可能影响这些功能。建议首次使用时先做下方短测。
-
-> 合盖模式不限时，电量低于 20% 也不会自动停止。长任务建议接电，保持通风。装包前关闭合盖模式。耗尽电池、系统保护或重启仍可能中断任务。
-
-### MacBook 系统设置清单
-
-从左上角 ** → 系统设置** 进入。**屏幕熄灭后，Mac 仍可继续运行任务。** 使用 AwakeDots 可以保留原来的熄屏时间，下面的 2 分钟和 5 分钟只是省电建议。
-
-| 设置位置 | 建议怎么选 |
-| --- | --- |
-| 电池 → 选项 → 使用电源适配器供电且显示器关闭时，防止自动进入睡眠 | **可保持原设置**。如果希望退出应用后，插电熄屏时 Mac 仍不因闲置而休眠，可以打开。此项仅在接电时生效，无法单独阻止合盖休眠。 |
-| 电池 → 低电量模式或能耗模式 | **按个人习惯保留**，无需切换到高能耗模式。 |
-| 显示器 | **无需调整**亮度、分辨率或刷新率。新版 macOS 的自动熄屏时间在下方的「锁屏」里设置。 |
-| 锁屏 → 使用电池供电且不活跃时关闭显示器 | 可选 **2 分钟**，减少电池消耗。 |
-| 锁屏 → 使用电源适配器供电且不活跃时关闭显示器 | 可选 **5 分钟**，无需设为「永不」。 |
-| 锁屏 → 屏幕保护程序启动或显示器关闭后需要密码 | 建议选 **立即**。离开电脑前仍建议主动锁屏。 |
-
-要合盖运行，请安装助手并确认中间的笔记本图标已变绿。不同机型和系统版本的选项可能略有差异。可查阅 Apple 的[电池设置](https://support.apple.com/zh-cn/guide/mac-help/mchlfc3b7879/mac)和[锁屏设置](https://support.apple.com/zh-cn/guide/mac-help/mh11784/mac)。
+> 合盖模式不限时，也不会因电量低而自动停止。请保持通风，装包前关闭合盖模式。
 
 ## 安装
 
