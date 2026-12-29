@@ -3,9 +3,18 @@ set -euo pipefail
 cd "$(dirname "$0")"
 if [ "$(id -u)" = 0 ]; then echo "请以普通用户运行构建脚本"; exit 1; fi
 app=build/AwakeDots.app
-mkdir -p "$app/Contents/MacOS"
+iconset=build/AwakeDots.iconset
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$iconset"
 cp Info.plist "$app/Contents/"
-clang -fobjc-arc -mmacosx-version-min=12.0 -framework Cocoa StayAwake.m -o "$app/Contents/MacOS/StayAwake"
+clang -fobjc-arc -mmacosx-version-min=12.0 -framework Cocoa Icon.m -o build/draw-icon
+build/draw-icon build/AwakeDots.png
+for size in 16 32 128 256 512; do
+  sips -z "$size" "$size" build/AwakeDots.png --out "$iconset/icon_${size}x${size}.png" >/dev/null
+  retina=$((size * 2))
+  sips -z "$retina" "$retina" build/AwakeDots.png --out "$iconset/icon_${size}x${size}@2x.png" >/dev/null
+done
+iconutil -c icns "$iconset" -o "$app/Contents/Resources/AwakeDots.icns"
+clang -fobjc-arc -mmacosx-version-min=12.0 -framework Cocoa -framework QuartzCore StayAwake.m -o "$app/Contents/MacOS/StayAwake"
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
 "$app/Contents/MacOS/StayAwake" --test
