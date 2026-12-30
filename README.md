@@ -45,7 +45,7 @@ The helper runs as a LaunchDaemon and changes the system-wide sleep setting. It 
 - **Laptop** turns on the sun automatically. Click the laptop again to restore the previous sun setting.
 - **Lock** keeps the current mode. If both toggles were off, it turns on idle sleep prevention, which stays active after unlocking. It never enables closed-lid mode by itself.
 
-Drag any icon to move the toolbar. It snaps to screen edges. Right-click to quit. The position is saved, and both toggles start off on a normal launch.
+Drag any icon to move the toolbar. Dock it to any screen edge. Move the pointer away to collapse it and hover over the handle to expand it. Yellow means idle sleep prevention, green means closed-lid mode. The menu bar also provides access to the controls. Right-click to quit. The position is saved, and both toggles start off on a normal launch.
 
 ### Test your Mac
 
@@ -78,7 +78,7 @@ AwakeDots collects no usage data and makes no network requests. Share the source
 
 轻量级 macOS 悬浮工具，一键开启防休眠、合盖运行或锁屏，支持电池供电。
 
-下载大文件、编译项目或运行长任务时，可以让屏幕熄灭，Mac 继续工作。拖动任一图标可移动整条悬浮栏，靠近屏幕边缘时自动吸附。右键退出后，应用会记住位置，下次打开时两个开关默认关闭。
+下载大文件、编译项目或运行长任务时，可以让屏幕熄灭，Mac 继续工作。拖动任一图标可移动整条悬浮栏，靠近屏幕四边时自动吸附。移开指针后自动收起，悬停在边缘短条上即可展开。黄色代表普通防休眠，绿色代表合盖防休眠。也可从菜单栏操作。右键退出后，应用会记住位置，下次打开时两个开关默认关闭。
 
 | 默认状态 | 普通防休眠 | 合盖防休眠 |
 | :---: | :---: | :---: |
